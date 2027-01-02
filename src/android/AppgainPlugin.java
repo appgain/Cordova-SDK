@@ -29,7 +29,6 @@ public class AppgainPlugin extends CordovaPlugin {
     @Override
     public boolean execute(String action, JSONArray args, final CallbackContext callbackContext) {
         Log.e("execute", "action = " + action);
-        Appgain.enableLog();
         switch(action) {
             case "initSDK":
                 initSDK(args, callbackContext);
@@ -289,8 +288,6 @@ public class AppgainPlugin extends CordovaPlugin {
             String apiKey = options.optString("apiKey");
             boolean config = options.optBoolean("autoConfigure");
             Context context = this.cordova.getActivity().getApplicationContext();
-            Log.e("initSDK", "appId: " + appId);
-            Log.e("initSDK", "apiKey: " + apiKey);
             Log.e("initSDK", "config: " + config);
             Log.e("initSDK", "context: " + context);
 
